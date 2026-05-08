@@ -20,9 +20,6 @@ import main.service.PedidoService;
 import main.service.RelatorioResumo;
 import main.service.RelatorioService;
 
-//* Importa enum */
-import main.service.PedidoService.CancelamentoResultado;
-
 public class SistemaLoja {
 
     private final PedidoService pedidoService;
@@ -168,10 +165,10 @@ public class SistemaLoja {
         System.out.print("Digite o número do pedido a cancelar: ");
         int numero = Integer.parseInt(scanner.nextLine());
 
-        CancelamentoResultado resultado = pedidoService.cancelarPedido(numero);
-        if (resultado == CancelamentoResultado.NAO_ENCONTRADO) {
+        String resultado = pedidoService.cancelarPedido(numero);
+        if ("NAO_ENCONTRADO".equals(resultado)) {
             System.out.println("Pedido não encontrado.");
-        } else if (resultado == CancelamentoResultado.JA_CANCELADO) {
+        } else if ("JA_CANCELADO".equals(resultado)) {
             System.out.println("Pedido já está cancelado.");
         } else {
             System.out.println("Pedido cancelado com sucesso.");

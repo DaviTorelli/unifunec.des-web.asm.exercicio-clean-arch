@@ -13,12 +13,6 @@ import main.repository.PedidoRepository;
 
 public class PedidoService {
 
-    public enum CancelamentoResultado {
-        SUCESSO,
-        NAO_ENCONTRADO,
-        JA_CANCELADO
-    }
-
     private final PedidoRepository pedidoRepository;
 
     public PedidoService(PedidoRepository pedidoRepository) {
@@ -46,16 +40,16 @@ public class PedidoService {
         return pedidoRepository.buscarPorNumero(numero);
     }
 
-    public CancelamentoResultado cancelarPedido(int numero) {
+    public String cancelarPedido(int numero) {
         Optional<Pedido> opt = pedidoRepository.buscarPorNumero(numero);
         if (!opt.isPresent()) {
-            return CancelamentoResultado.NAO_ENCONTRADO;
+            return "NAO_ENCONTRADO";
         }
         Pedido p = opt.get();
         if ("CANCELADO".equals(p.getStatus())) {
-            return CancelamentoResultado.JA_CANCELADO;
+            return "JA_CANCELADO";
         }
         p.setStatus("CANCELADO");
-        return CancelamentoResultado.SUCESSO;
+        return "SUCESSO";
     }
 }
