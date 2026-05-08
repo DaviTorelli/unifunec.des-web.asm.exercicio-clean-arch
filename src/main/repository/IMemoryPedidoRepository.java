@@ -1,8 +1,11 @@
 package main.repository;
 
+//* Importa bibliotecas */
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+//* Importa modelo */
 import main.model.Pedido;
 
 public class IMemoryPedidoRepository implements PedidoRepository {

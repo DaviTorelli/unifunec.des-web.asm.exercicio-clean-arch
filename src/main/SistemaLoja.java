@@ -1,18 +1,27 @@
 package main;
 
+//* Importa bibliotecas */
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
+
+//* Importa modelos */
 import main.model.ItemPedido;
 import main.model.Pedido;
+
+//* Importa repositórios */
 import main.repository.IMemoryPedidoRepository;
 import main.repository.PedidoRepository;
+
+//* Importa serviços */
 import main.service.ItemPedidoService;
 import main.service.PedidoService;
-import main.service.PedidoService.CancelamentoResultado;
 import main.service.RelatorioResumo;
 import main.service.RelatorioService;
+
+//* Importa enum */
+import main.service.PedidoService.CancelamentoResultado;
 
 public class SistemaLoja {
 

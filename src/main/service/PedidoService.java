@@ -1,9 +1,14 @@
 package main.service;
 
+//* Importa bibliotecas */
 import java.util.List;
 import java.util.Optional;
+
+//* Importa modelo */
 import main.model.ItemPedido;
 import main.model.Pedido;
+
+//* Importa repositório */
 import main.repository.PedidoRepository;
 
 public class PedidoService {
